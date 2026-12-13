@@ -137,10 +137,10 @@
   <section class="view" id="view-verify">
     <div class="container section narrow">
       <h1>Verify a Certificate</h1>
-      <p class="lead">Enter the certificate ID printed on the certificate (e.g. SA-2024-XXXX).</p>
+      <p class="lead">Enter the certificate ID printed on the certificate (e.g. SA-2025-XXXX).</p>
       <form id="verify-form" class="verify-form">
         <label for="cert-id">Certificate ID</label>
-        <div class="row"><input id="cert-id" required placeholder="SA-2024-1234" />
+        <div class="row"><input id="cert-id" required placeholder="SA-2025-1234" />
         <button class="btn btn-primary" type="submit">Verify</button></div>
       </form>
       <div id="verify-result" aria-live="polite"></div>
@@ -159,9 +159,10 @@
 
 <!-- Auth modal -->
 <div class="modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden>
-  <div class="modal-card glass">
+  <div class="modal-card glass modal-card-lg">
     <button class="icon-btn modal-close" data-close aria-label="Close">✕</button>
     <div class="tabs"><button class="tab active" data-tab="login">Login</button><button class="tab" data-tab="register">Register</button></div>
+
     <form id="login-form" class="auth-form">
       <h2 id="auth-title">Welcome back</h2>
       <label>Email<input type="email" id="login-email" required placeholder="you@example.com" /></label>
@@ -175,14 +176,72 @@
       <button class="btn btn-primary btn-block" type="submit">Login</button>
       <p class="hint">Demo: any email + password (6+ chars). Admin login works only with the owner email.</p>
     </form>
-    <form id="register-form" class="auth-form" hidden>
-      <h2>Create account</h2>
-      <label>Full name<input type="text" id="reg-name" required placeholder="Aisha Khan" /></label>
-      <label>Email<input type="email" id="reg-email" required placeholder="you@example.com" /></label>
-      <label>Password<input type="password" id="reg-pass" required minlength="6" placeholder="6+ characters" /></label>
-      <label class="role-pick">I am a <select id="reg-role"><option value="student">Student</option><option value="teacher">Teacher</option></select></label>
+
+    <form id="register-form" class="auth-form" hidden novalidate>
+      <h2>Create your account</h2>
+      <p class="hint" style="margin-top:-.4rem">Join Smart Academy — learn, teach and grow with us.</p>
+
+      <div class="field">
+        <label for="reg-name">Full name</label>
+        <div class="input-wrap">
+          <span class="input-icon" aria-hidden="true">👤</span>
+          <input type="text" id="reg-name" autocomplete="name" placeholder="Aisha Khan" />
+        </div>
+        <p class="field-error" id="err-reg-name" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="reg-email">Email address</label>
+        <div class="input-wrap">
+          <span class="input-icon" aria-hidden="true">✉️</span>
+          <input type="email" id="reg-email" autocomplete="email" placeholder="you@example.com" />
+        </div>
+        <p class="field-error" id="err-reg-email" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="reg-pass">Password</label>
+        <div class="input-wrap">
+          <span class="input-icon" aria-hidden="true">🔒</span>
+          <input type="password" id="reg-pass" autocomplete="new-password" placeholder="6+ characters" />
+          <button type="button" class="pass-toggle" data-target="reg-pass" aria-label="Show password" aria-pressed="false">👁</button>
+        </div>
+        <div class="strength" id="pass-strength" aria-hidden="true"><span></span></div>
+        <p class="field-error" id="err-reg-pass" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="reg-pass2">Confirm password</label>
+        <div class="input-wrap">
+          <span class="input-icon" aria-hidden="true">🔐</span>
+          <input type="password" id="reg-pass2" autocomplete="new-password" placeholder="Re-enter your password" />
+          <button type="button" class="pass-toggle" data-target="reg-pass2" aria-label="Show password" aria-pressed="false">👁</button>
+        </div>
+        <p class="field-error" id="err-reg-pass2" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="reg-role">Account type</label>
+        <div class="role-cards" role="radiogroup" aria-label="Account type">
+          <button type="button" class="role-card active" data-role="student" role="radio" aria-checked="true">
+            <span class="rc-icon" aria-hidden="true">👨‍🎓</span><strong>Student</strong><small>Learn courses &amp; earn certificates</small>
+          </button>
+          <button type="button" class="role-card" data-role="teacher" role="radio" aria-checked="false">
+            <span class="rc-icon" aria-hidden="true">👩‍🏫</span><strong>Teacher</strong><small>Create lectures &amp; manage classes</small>
+          </button>
+          <button type="button" class="role-card" data-role="admin" role="radio" aria-checked="false">
+            <span class="rc-icon" aria-hidden="true">🛡️</span><strong>Owner / Admin</strong><small>Private — authorized owner email only</small>
+          </button>
+        </div>
+        <p class="owner-note" id="owner-note" hidden>🛡️ <strong>Owner/Admin registration is private.</strong> Only the authorized owner email (<em>owner@smartacademy.com</em>) can create an admin account. All other emails will be rejected.</p>
+        <p class="field-error" id="err-reg-role" role="alert"></p>
+      </div>
+
       <p class="form-error" id="reg-error" role="alert"></p>
-      <button class="btn btn-primary btn-block" type="submit">Register</button>
+      <button class="btn btn-primary btn-block btn-register" type="submit">
+        <span>🚀 Create Account</span>
+      </button>
+      <p class="auth-switch">Already have an account? <button type="button" class="link-btn" id="goto-login">Login here</button></p>
     </form>
   </div>
 </div>

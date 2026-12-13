@@ -1,8 +1,9 @@
 /* Core app: router, auth, theme, search, toast, chat */
-const OWNER_EMAIL = "owner@smartacademy.com"; // only this email can use the Admin role
+const OWNER_EMAIL = "owner@smartacademy.com"; // only this email can register/login as Admin (Owner)
 
 const app = {
   user: null,
+  regRole: "student", // selected account type on the register form
   init(){
     this.user = store.get("user", null);
     document.documentElement.dataset.theme = store.get("theme","light");
@@ -63,23 +64,96 @@ const app = {
       document.getElementById("login-form").hidden = !login;
       document.getElementById("register-form").hidden = login;
     }));
-    document.getElementById("register-form").addEventListener("submit", e=>{
+    /* "Login here" link on the register form */
+    document.getElementById("goto-login").addEventListener("click", ()=>{
+      document.querySelector('.tab[data-tab="login"]').click();
+    });
+
+    /* ---------- registration form wiring ---------- */
+    const form = document.getElementById("register-form");
+    const pass = document.getElementById("reg-pass");
+    const pass2 = document.getElementById("reg-pass2");
+
+    /* password visibility toggles */
+    form.querySelectorAll(".pass-toggle").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        const input = document.getElementById(btn.dataset.target);
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        btn.textContent = show ? "🙈" : "👁";
+        btn.setAttribute("aria-pressed", show);
+        btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      });
+    });
+
+    /* live password strength meter */
+    pass.addEventListener("input", ()=>{
+      const v = pass.value, bar = document.getElementById("pass-strength");
+      let score = 0;
+      if(v.length>=6) score++;
+      if(v.length>=10) score++;
+      if(/[0-9]/.test(v) && /[a-zA-Z]/.test(v)) score++;
+      if(/[^a-zA-Z0-9]/.test(v)) score++;
+      bar.className = "strength s" + (v ? Math.min(score,4) : 0);
+      this.setFieldError("err-reg-pass", "");
+    });
+    pass2.addEventListener("input", ()=> this.setFieldError("err-reg-pass2", ""));
+
+    /* account type cards */
+    form.querySelectorAll(".role-card").forEach(card=>{
+      card.addEventListener("click", ()=>{
+        form.querySelectorAll(".role-card").forEach(c=>{ c.classList.remove("active"); c.setAttribute("aria-checked","false"); });
+        card.classList.add("active"); card.setAttribute("aria-checked","true");
+        this.regRole = card.dataset.role;
+        document.getElementById("owner-note").hidden = this.regRole !== "admin";
+        this.setFieldError("err-reg-role", "");
+      });
+    });
+
+    /* ---------- submit: validate + create account ---------- */
+    form.addEventListener("submit", e=>{
       e.preventDefault();
       const name = document.getElementById("reg-name").value.trim();
       const email = document.getElementById("reg-email").value.trim().toLowerCase();
-      const pass = document.getElementById("reg-pass").value;
-      const err = document.getElementById("reg-error");
-      if(!name || !email.includes("@")){ err.textContent = "Please enter a valid name and email."; return; }
-      if(pass.length<6){ err.textContent = "Password must be at least 6 characters."; return; }
-      if(email===OWNER_EMAIL){ err.textContent = "This email is reserved for the website owner."; return; }
+      const p1 = pass.value, p2 = pass2.value;
+      const role = this.regRole;
+      let ok = true;
+
+      /* clear previous errors */
+      ["err-reg-name","err-reg-email","err-reg-pass","err-reg-pass2","err-reg-role"].forEach(id=>this.setFieldError(id,""));
+      document.getElementById("reg-error").textContent = "";
+
+      if(name.length < 3){ this.setFieldError("err-reg-name","Please enter your full name (at least 3 characters)."); ok = false; }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ this.setFieldError("err-reg-email","Please enter a valid email address."); ok = false; }
+      if(p1.length < 6){ this.setFieldError("err-reg-pass","Password must be at least 6 characters."); ok = false; }
+      if(p1 !== p2){ this.setFieldError("err-reg-pass2","Passwords do not match."); ok = false; }
+
+      /* Owner/Admin registration is private: only the authorized owner email */
+      if(role === "admin" && email !== OWNER_EMAIL){
+        this.setFieldError("err-reg-role","Owner/Admin registration is restricted to the authorized owner email.");
+        ok = false;
+      }
+      if(!ok) return;
+
       const users = store.get("users", []);
-      if(users.some(u=>u.email===email) || email===OWNER_EMAIL){ err.textContent = "This email is already registered. Please login."; return; }
-      const role = document.getElementById("reg-role").value; // only student/teacher available
-      users.push({name, email, pass, role});
+      if(users.some(u=>u.email===email)){ document.getElementById("reg-error").textContent = "This email is already registered. Please login."; return; }
+      if(role === "admin"){
+        if(store.get("owner", null)){ document.getElementById("reg-error").textContent = "An owner account already exists in this browser. Please login instead."; return; }
+        store.set("owner", {pass:p1}); // first owner registration sets the admin password
+        this.login({name:"Website Owner", email, role:"admin"});
+        return;
+      }
+      users.push({name, email, pass:p1, role});
       store.set("users", users);
       this.login({name, email, role});
     });
-    document.getElementById("login-form").addEventListener("submit", e=>{
+  },
+  /* small helper: show/clear an inline field error */
+  setFieldError(id, msg){
+    const el = document.getElementById(id);
+    if(el) el.textContent = msg;
+  },
+  document.getElementById("login-form").addEventListener("submit", e=>{
       e.preventDefault();
       const email = document.getElementById("login-email").value.trim().toLowerCase();
       const pass = document.getElementById("login-pass").value;
