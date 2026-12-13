@@ -69,6 +69,34 @@ const app = {
       document.querySelector('.tab[data-tab="login"]').click();
     });
 
+    /* ---------- login form ---------- */
+    document.getElementById("login-form").addEventListener("submit", e=>{
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const pass = document.getElementById("login-pass").value;
+      const role = document.getElementById("login-role").value;
+      const err = document.getElementById("login-error");
+      if(!email.includes("@") || pass.length<6){ err.textContent = "Enter a valid email and a 6+ character password."; return; }
+      /* ---- Owner/Admin login (restricted) ---- */
+      if(role==="admin"){
+        if(email!==OWNER_EMAIL){ err.textContent = "Admin access is restricted to the website owner."; return; }
+        const owner = store.get("owner", null);
+        if(!owner){ // first owner login sets the admin password
+          store.set("owner", {pass});
+          this.login({name:"Website Owner", email, role:"admin"});
+          return;
+        }
+        if(owner.pass!==pass){ err.textContent = "Incorrect owner password."; return; }
+        this.login({name:"Website Owner", email, role:"admin"});
+        return;
+      }
+      /* ---- Student / Teacher login (unchanged) ---- */
+      const users = store.get("users", []);
+      const found = users.find(u=>u.email===email);
+      if(found && found.pass!==pass){ err.textContent = "Incorrect password."; return; }
+      this.login(found ? {name:found.name, email, role:found.role} : {name: email.split("@")[0], email, role});
+    });
+
     /* ---------- registration form wiring ---------- */
     const form = document.getElementById("register-form");
     const pass = document.getElementById("reg-pass");
@@ -152,33 +180,6 @@ const app = {
   setFieldError(id, msg){
     const el = document.getElementById(id);
     if(el) el.textContent = msg;
-  },
-  document.getElementById("login-form").addEventListener("submit", e=>{
-      e.preventDefault();
-      const email = document.getElementById("login-email").value.trim().toLowerCase();
-      const pass = document.getElementById("login-pass").value;
-      const role = document.getElementById("login-role").value;
-      const err = document.getElementById("login-error");
-      if(!email.includes("@") || pass.length<6){ err.textContent = "Enter a valid email and a 6+ character password."; return; }
-      /* ---- Owner/Admin login (restricted) ---- */
-      if(role==="admin"){
-        if(email!==OWNER_EMAIL){ err.textContent = "Admin access is restricted to the website owner."; return; }
-        const owner = store.get("owner", null);
-        if(!owner){ // first owner login sets the admin password
-          store.set("owner", {pass});
-          this.login({name:"Website Owner", email, role:"admin"});
-          return;
-        }
-        if(owner.pass!==pass){ err.textContent = "Incorrect owner password."; return; }
-        this.login({name:"Website Owner", email, role:"admin"});
-        return;
-      }
-      /* ---- Student / Teacher login (unchanged) ---- */
-      const users = store.get("users", []);
-      const found = users.find(u=>u.email===email);
-      if(found && found.pass!==pass){ err.textContent = "Incorrect password."; return; }
-      this.login(found ? {name:found.name, email, role:found.role} : {name: email.split("@")[0], email, role});
-    });
   },
   login(user){
     this.user = user; store.set("user", user);
