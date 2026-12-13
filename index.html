@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Smart Academy — Learn Smart, Succeed Faster</title>
+<meta name="description" content="Smart Academy: online courses in Mathematics, English, Computer Skills, Science and more. Video lectures, online tests, certificates and dashboards." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav glass" id="topbar">
+  <a href="#/home" class="brand" aria-label="Smart Academy home">
+    <span class="brand-mark" aria-hidden="true">S</span>
+    <span>Smart<em>Academy</em></span>
+  </a>
+  <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+    <a href="#/home" data-nav>Home</a>
+    <a href="#/courses" data-nav>Courses</a>
+    <a href="#/dashboard" data-nav>Dashboard</a>
+    <a href="#/teacher" data-nav>Teacher</a>
+    <a href="#/verify" data-nav>Verify Certificate</a>
+  </nav>
+  <div class="nav-actions">
+    <label class="search-wrap" aria-label="Search courses">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="search" id="global-search" placeholder="Search courses…" autocomplete="off" />
+    </label>
+    <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    <button class="btn btn-primary" id="auth-btn">Login</button>
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ HOME ============ -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-inner container">
+        <div class="hero-copy reveal">
+          <span class="pill">🎓 Trusted by 25,000+ learners</span>
+          <h1>Learn Smart, <span class="grad">Succeed Faster</span></h1>
+          <p class="lead">Master Mathematics, English, Computer Skills, Science and career skills from expert teachers — with HD video lectures, live classes, online tests and verified certificates.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#/courses">Explore Courses</a>
+            <button class="btn btn-ghost btn-lg" id="cta-enroll">Enroll Now</button>
+          </div>
+          <ul class="hero-points" aria-label="Highlights">
+            <li>✔ HD &amp; Live classes</li><li>✔ Instant test results</li><li✔></li><li>✔ Verified certificates</li>
+          </ul>
+        </div>
+        <div class="hero-art reveal" aria-hidden="true">
+          <div class="glass card float-card f1">📊 <div><strong>98% Pass Rate</strong><small>2024 board results</small></div></div>
+          <div class="glass card float-card f2">🎥 <div><strong>1,200+ Lectures</strong><small>HD recorded + live</small></div></div>
+          <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+          <svg class="hero-illus" viewBox="0 0 420 320" role="img" aria-label="Illustration of online learning">
+            <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f7cff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+            <rect x="60" y="40" width="300" height="200" rx="18" fill="url(#hg)" opacity=".92"/>
+            <rect x="80" y="62" width="260" height="130" rx="10" fill="#fff" opacity=".95"/>
+            <circle cx="150" cy="127" r="26" fill="#4f7cff"/><path d="M142 117l22 10-22 10z" fill="#fff"/>
+            <rect x="195" y="100" width="120" height="10" rx="5" fill="#c7d2fe"/><rect x="195" y="122" width="95" height="10" rx="5" fill="#ddd6fe"/><rect x="195" y="144" width="60" height="10" rx="5" fill="#ede9fe"/>
+            <rect x="60" y="250" width="300" height="14" rx="7" fill="#8b5cf6" opacity=".7"/>
+            <circle cx="360" cy="60" r="34" fill="#f59e0b"/><path d="M348 60l8 8 16-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="container stats-band reveal" aria-label="Achievements">
+      <div class="stat"><strong data-count="25000">0</strong><span>Students enrolled</span></div>
+      <div class="stat"><strong data-count="48">0</strong><span>Expert teachers</span></div>
+      <div class="stat"><strong data-count="1200">0</strong><span>Video lectures</span></div>
+      <div class="stat"><strong data-count="96">0</strong><span>% satisfaction</span></div>
+    </div>
+
+    <div class="container section">
+      <h2 class="reveal">Why Smart Academy?</h2>
+      <div class="grid-3">
+        <article class="card feature reveal"><span class="f-icon">🎥</span><h3>HD Video Lectures</h3><p>Recorded lessons with playlists, progress tracking and downloadable notes for every subject.</p></article>
+        <article class="card feature reveal"><span class="f-icon">🧪</span><h3>Online Tests</h3><p>Timed MCQ exams with auto-grading, instant results and detailed performance analytics.</p></article>
+        <article class="card feature reveal"><span class="f-icon">🏅</span><h3>Verified Certificates</h3><p>Earn a certificate on course completion and verify any certificate ID publicly.</p></article>
+        <article class="card feature reveal"><span class="f-icon">👩‍🏫</span><h3>Expert Teachers</h3><p>Learn from qualified instructors with live doubt-solving and scheduled live classes.</p></article>
+        <article class="card feature reveal"><span class="f-icon">📈</span><h3>Progress Analytics</h3><p>Track learning hours, attendance, quiz scores and course completion in your dashboard.</p></article>
+        <article class="card feature reveal"><span class="f-icon">💬</span><h3>Live Chat Support</h3><p>Stuck somewhere? Our support team is one click away, right inside the site.</p></article>
+      </div>
+    </div>
+
+    <div class="container section">
+      <div class="section-head"><h2>Popular Courses</h2><a class="link" href="#/courses">View all →</a></div>
+      <div class="grid-3" id="home-courses"></div>
+    </div>
+  </section>
+
+  <!-- ============ COURSES ============ -->
+  <section class="view" id="view-courses">
+    <div class="container section">
+      <h1>All Courses</h1>
+      <p class="lead">Browse by category and enroll in one click.</p>
+      <div class="filters" id="course-filters" role="tablist" aria-label="Course categories"></div>
+      <div class="grid-3" id="courses-grid"></div>
+      <p class="empty-msg" id="courses-empty" hidden>No courses match your search.</p>
+    </div>
+  </section>
+
+  <!-- ============ COURSE DETAIL ============ -->
+  <section class="view" id="view-course">
+    <div class="container section" id="course-detail"></div>
+  </section>
+
+  <!-- ============ STUDENT DASHBOARD ============ -->
+  <section class="view" id="view-dashboard">
+    <div class="container section" id="dashboard-root"></div>
+  </section>
+
+  <!-- ============ TEACHER DASHBOARD ============ -->
+  <section class="view" id="view-teacher">
+    <div class="container section" id="teacher-root"></div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="view" id="view-quiz">
+    <div class="container section" id="quiz-root"></div>
+  </section>
+
+  <!-- ============ VERIFY ============ -->
+  <section class="view" id="view-verify">
+    <div class="container section narrow">
+      <h1>Verify a Certificate</h1>
+      <p class="lead">Enter the certificate ID printed on the certificate (e.g. SA-2024-XXXX).</p>
+      <form id="verify-form" class="verify-form">
+        <label for="cert-id">Certificate ID</label>
+        <div class="row"><input id="cert-id" required placeholder="SA-2024-1234" />
+        <button class="btn btn-primary" type="submit">Verify</button></div>
+      </form>
+      <div id="verify-result" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div><span class="brand">Smart<em>Academy</em></span><p>Learn Smart, Succeed Faster. Quality online education for every student.</p></div>
+    <div><h4>Platform</h4><a href="#/courses">Courses</a><a href="#/dashboard">Student Dashboard</a><a href="#/teacher">Teacher Dashboard</a></div>
+    <div><h4>Support</h4><a href="#/verify">Verify Certificate</a><button class="link-btn" id="footer-chat">Live Chat</button></div>
+  </div>
+  <p class="copyright">© 2025 Smart Academy · Demo build — data is stored in your browser.</p>
+</footer>
+
+<!-- Auth modal -->
+<div class="modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden>
+  <div class="modal-card glass">
+    <button class="icon-btn modal-close" data-close aria-label="Close">✕</button>
+    <div class="tabs"><button class="tab active" data-tab="login">Login</button><button class="tab" data-tab="register">Register</button></div>
+    <form id="login-form" class="auth-form">
+      <h2 id="auth-title">Welcome back</h2>
+      <label>Email<input type="email" id="login-email" required placeholder="you@example.com" /></label>
+      <label>Password<input type="password" id="login-pass" required minlength="6" placeholder="••••••" /></label>
+      <label class="role-pick">Role <select id="login-role"><option value="student">Student</option><option value="teacher">Teacher</option></select></label>
+      <p class="form-error" id="login-error" role="alert"></p>
+      <button class="btn btn-primary btn-block" type="submit">Login</button>
+      <p class="hint">Demo: any email + password (6+ chars). Data stays in this browser.</p>
+    </form>
+    <form id="register-form" class="auth-form" hidden>
+      <h2>Create account</h2>
+      <label>Full name<input type="text" id="reg-name" required placeholder="Aisha Khan" /></label>
+      <label>Email<input type="email" id="reg-email" required placeholder="you@example.com" /></label>
+      <label>Password<input type="password" id="reg-pass" required minlength="6" placeholder="6+ characters" /></label>
+      <label class="role-pick">I am a <select id="reg-role"><option value="student">Student</option><option value="teacher">Teacher</option></select></label>
+      <p class="form-error" id="reg-error" role="alert"></p>
+      <button class="btn btn-primary btn-block" type="submit">Register</button>
+    </form>
+  </div>
+</div>
+
+<!-- Chat widget -->
+<div class="chat-widget" id="chat-widget" hidden>
+  <div class="chat-head glass"><strong>Smart Support</strong><button class="icon-btn" id="chat-close" aria-label="Close chat">✕</button></div>
+  <div class="chat-body" id="chat-body" aria-live="polite"></div>
+  <form id="chat-form" class="chat-form"><label class="sr-only" for="chat-input">Message</label><input id="chat-input" placeholder="Type your message…" autocomplete="off" /><button class="btn btn-primary" type="submit">Send</button></form>
+</div>
+<button class="chat-fab" id="chat-fab" aria-label="Open live chat support">💬</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/student.js"></script>
+<script src="js/teacher.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
