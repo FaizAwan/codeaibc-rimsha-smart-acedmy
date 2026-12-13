@@ -22,6 +22,7 @@
     <a href="#/courses" data-nav>Courses</a>
     <a href="#/dashboard" data-nav>Dashboard</a>
     <a href="#/teacher" data-nav>Teacher</a>
+    <a href="#/admin" data-nav>Admin</a>
     <a href="#/verify" data-nav>Verify Certificate</a>
   </nav>
   <div class="nav-actions">
@@ -36,6 +37,7 @@
 </header>
 
 <main id="main">
+  <div class="container" id="site-banner" hidden></div>
   <!-- ============ HOME ============ -->
   <section class="view" id="view-home">
     <div class="hero">
@@ -50,7 +52,7 @@
             <button class="btn btn-ghost btn-lg" id="cta-enroll">Enroll Now</button>
           </div>
           <ul class="hero-points" aria-label="Highlights">
-            <li>✔ HD &amp; Live classes</li><li>✔ Instant test results</li><li✔></li><li>✔ Verified certificates</li>
+            <li>✔ HD &amp; Live classes</li><li>✔ Instant test results</li><li>✔ Verified certificates</li>
           </ul>
         </div>
         <div class="hero-art reveal" aria-hidden="true">
@@ -121,6 +123,11 @@
     <div class="container section" id="teacher-root"></div>
   </section>
 
+  <!-- ============ ADMIN DASHBOARD (owner only) ============ -->
+  <section class="view" id="view-admin">
+    <div class="container section" id="admin-root"></div>
+  </section>
+
   <!-- ============ QUIZ ============ -->
   <section class="view" id="view-quiz">
     <div class="container section" id="quiz-root"></div>
@@ -159,10 +166,14 @@
       <h2 id="auth-title">Welcome back</h2>
       <label>Email<input type="email" id="login-email" required placeholder="you@example.com" /></label>
       <label>Password<input type="password" id="login-pass" required minlength="6" placeholder="••••••" /></label>
-      <label class="role-pick">Role <select id="login-role"><option value="student">Student</option><option value="teacher">Teacher</option></select></label>
+      <label class="role-pick">Role <select id="login-role">
+        <option value="student">Student</option>
+        <option value="teacher">Teacher</option>
+        <option value="admin">Admin (Owner only)</option>
+      </select></label>
       <p class="form-error" id="login-error" role="alert"></p>
       <button class="btn btn-primary btn-block" type="submit">Login</button>
-      <p class="hint">Demo: any email + password (6+ chars). Data stays in this browser.</p>
+      <p class="hint">Demo: any email + password (6+ chars). Admin login works only with the owner email.</p>
     </form>
     <form id="register-form" class="auth-form" hidden>
       <h2>Create account</h2>
@@ -190,6 +201,7 @@
 <script src="js/app.js"></script>
 <script src="js/student.js"></script>
 <script src="js/teacher.js"></script>
+<script src="js/admin.js"></script>
 <script src="js/quiz.js"></script>
 <script src="js/main.js"></script>
 </body>
